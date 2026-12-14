@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>JavaScript Day 4</title>
+</head>
+<body>
+  <h1>Day 4: Food List</h1>
+  <pre id="result"></pre>
+
+  <script>
+    const foodItems = ["Rice", "Bread", "Vegetables"];
+    let foodList = "";
+
+    for (let i = 0; i < foodItems.length; i++) {
+      foodList += (i + 1) + ". " + foodItems[i] + "\n";
+    }
+
+    document.getElementById("result").textContent = foodList;
+  </script>
+</body>
+</html>

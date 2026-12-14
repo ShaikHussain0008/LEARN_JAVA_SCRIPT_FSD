@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>JavaScript Day 3</title>
+</head>
+<body>
+  <h1>Day 3: If and Else</h1>
+  <p id="result"></p>
+
+  <script>
+    const servingsAvailable = 5;
+    let message = "";
+
+    if (servingsAvailable >= 10) {
+      message = "There is plenty of food.";
+    } else if (servingsAvailable > 0) {
+      message = "Some food is available.";
+    } else {
+      message = "No food is available.";
+    }
+
+    document.getElementById("result").textContent = message;
+  </script>
+</body>
+</html>

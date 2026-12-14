@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>JavaScript Day 5</title>
+</head>
+<body>
+  <h1>Day 5: Food Donations</h1>
+
+  <form id="donationForm">
+    <label for="foodName">Food name:</label>
+    <input id="foodName" type="text" required>
+
+    <label for="servings">Number of servings:</label>
+    <input id="servings" type="number" min="1" required>
+
+    <button type="submit">Add Donation</button>
+  </form>
+
+  <h2>Donations</h2>
+  <ul id="donationList"></ul>
+
+  <script>
+    const donations = [];
+    const form = document.getElementById("donationForm");
+    const donationList = document.getElementById("donationList");
+
+    function showDonations() {
+      donationList.textContent = "";
+
+      for (const donation of donations) {
+        const item = document.createElement("li");
+        item.textContent =
+          donation.name + " — " + donation.servings + " servings";
+        donationList.appendChild(item);
+      }
+    }
+
+    form.addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      const name = document.getElementById("foodName").value;
+      const servings = Number(document.getElementById("servings").value);
+
+      const donation = {
+        name: name,
+        servings: servings
+      };
+
+      donations.push(donation);
+      showDonations();
+      form.reset();
+    });
+  </script>
+</body>
+</html>
